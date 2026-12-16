@@ -1,0 +1,35 @@
+<div class="container mt-5">
+  <%= link_to "Retour", hotel_path(@room.hotel) %>
+  <h1 class="mt-4">Chambre <%= @room.id %> de l'hôtel <%= @room.hotel.name %></h1>
+  <h2><%= @room.price_per_night %> €</h2>
+  <p><%= @room.capacity %> voyageur(s)</p>
+</div>
+
+<div class="container row gap-3 justify-content-center mt-5 m-auto">
+  <div class="col-12 col-md-6 col-lg-5">
+    <div class="card bg-white shadow-sm border-0 rounded-4 p-4">
+
+      <h3 class="text-center mb-4">Réserver cette chambre</h3>
+
+      <%= form_with model: [@room, @booking] do |f| %>
+
+        <div class="mb-3">
+          <%= f.label :dates, "Dates de séjour", class: "form-label fw-semibold" %>
+
+          <%= f.text_field :dates,
+              id: "booking_dates",
+              placeholder: "Choisir vos dates",
+              required: true,
+              autocomplete: "off",
+              class: "form-control",
+              data: { controller: "flatpickr" } %>
+        </div>
+
+        <%= f.submit "Réserver",
+            class: "btn btn-primary w-100 rounded-pill mt-3" %>
+
+      <% end %>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<div class="banner">
+  <div class="container">
+    <h1>Voyagez malin</h1>
+    <p>Ou es-ce qu’on se retrouve ?</p>
+    <%= link_to "Réserver", "#", class: "btn btn-flat" %>
+  </div>
+</div>
+
+<div class="container row gap-3 justify-content-center mt-5 m-auto">
+  <% @hotels.each do |hotel| %>
+    <div class="card-trip col">
+          <h2><%= hotel.name %></h2>
+          <p><%= hotel.address %></p>
+          <%= link_to "Voir", hotel_path(hotel), class: "btn btn-flat mt-3 w-100" %>
+      </div>
+  <% end %>
+</div>
